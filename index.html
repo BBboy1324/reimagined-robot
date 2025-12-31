@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propane Track</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Dependencies -->
+    <script src="cdnjs.cloudflare.com"></script>
+    <script src="cdnjs.cloudflare.com"></script>
+    <script src="unpkg.com"></script>
+</head>
+<body>
+
+    <div id="app">
+        <header>
+            <button onclick="openScanner()">🔍</button>
+            <h1>Propane Track</h1>
+            <button onclick="openForm()">+</button>
+        </header>
+
+        <ul id="logList"></ul>
+
+        <!-- Entry Form Modal -->
+        <div id="formModal" class="modal">
+            <div class="modal-content">
+                <h2 id="modalTitle">New Log</h2>
+                <input type="hidden" id="logId">
+                <input type="text" id="logName" placeholder="Name">
+                <label>Empty Date: <input type="date" id="logDate"></label>
+                <input type="file" id="logImage" accept="image/*">
+                <div class="modal-actions">
+                    <button onclick="closeModal()">Cancel</button>
+                    <button class="primary" onclick="saveLog()">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Display Modal -->
+        <div id="qrModal" class="modal">
+            <div class="modal-content">
+                <div id="qrcode"></div>
+                <button class="primary" onclick="downloadPDF()">Save as PDF</button>
+                <button onclick="closeModal()">Close</button>
+            </div>
+        </div>
+
+        <!-- Scanner Modal -->
+        <div id="scannerModal" class="modal">
+            <div class="modal-content">
+                <div id="reader"></div>
+                <button onclick="closeScanner()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
